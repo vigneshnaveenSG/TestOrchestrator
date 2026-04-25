@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Test Orchestrator - Setup &amp; Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#31394d",
+                        "tertiary-container": "#bc4800",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "surface-container-high": "#222a3d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-variant": "#2d3449",
+                        "primary": "#b4c5ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-background": "#dae2fd",
+                        "on-primary": "#002a78",
+                        "surface-container": "#171f33",
+                        "secondary": "#b7c8e1",
+                        "background": "#0b1326",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary": "#ffb596",
+                        "outline": "#8d90a0",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-surface": "#dae2fd",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#283044",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#434655",
+                        "surface-container-highest": "#2d3449",
+                        "inverse-surface": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "tertiary-fixed": "#ffdbcd",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-secondary-container": "#a9bad3",
+                        "surface-container-low": "#131b2e",
+                        "inverse-primary": "#0053db",
+                        "primary-container": "#2563eb",
+                        "surface-tint": "#b4c5ff",
+                        "surface-dim": "#0b1326",
+                        "surface": "#0b1326",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-primary-container": "#eeefff",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary": "#213145",
+                        "on-surface-variant": "#c3c6d7",
+                        "secondary-container": "#3a4a5f",
+                        "on-tertiary": "#581e00",
+                        "on-tertiary-container": "#ffede6",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#060e20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "margin": "20px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "code": ["Space Grotesk"],
+                        "body-xs": ["Inter"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-xs": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 18px;
+        }
+        body { background-color: #0b1326; color: #dae2fd; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0b1326; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 2px; }
+        
+        .provider-tab[data-active="true"] {
+            background-color: #131b2e;
+            border-color: #b4c5ff;
+            color: #b4c5ff;
+        }
+    </style>
+</head>
+<body class="font-body-sm overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-12 px-4 w-full bg-slate-950 border-b border-slate-800 fixed top-0 z-50">
+<div class="flex items-center gap-6">
+<span class="text-lg font-black text-white tracking-tighter">Test Orchestrator</span>
+<nav class="hidden md:flex gap-4 h-full items-center">
+<a class="font-['Inter'] text-sm tracking-tight text-slate-400 hover:bg-slate-900 hover:text-white transition-all duration-150 ease-in-out px-2 py-1" href="#">Dashboard</a>
+<a class="font-['Inter'] text-sm tracking-tight text-slate-400 hover:bg-slate-900 hover:text-white transition-all duration-150 ease-in-out px-2 py-1" href="#">Executions</a>
+<a class="font-['Inter'] text-sm tracking-tight text-blue-500 border-b-2 border-blue-500 pb-1 transition-all duration-150 ease-in-out px-2" href="#">Setup</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-slate-500">search</span>
+<input class="bg-slate-900 border border-slate-800 text-xs py-1.5 pl-8 pr-4 w-48 rounded focus:outline-none focus:border-blue-500" placeholder="Search config..." type="text"/>
+</div>
+<button class="text-slate-400 hover:text-white p-1">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-white p-1">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-7 h-7 rounded bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white border border-blue-400">
+            JD
+        </div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-12 h-[calc(100vh-48px)] w-64 z-40 bg-slate-900 border-r border-slate-800 flex flex-col">
+<div class="p-4 border-b border-slate-800 mb-2">
+<div class="text-sm font-bold text-slate-100">Orchestrator v1.0</div>
+<div class="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">Active Environment: Prod</div>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="px-3 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Main Menu</div>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Test Plans</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Test Case Design</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="bug_report">bug_report</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Bug Management</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Script Automation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-slate-800 text-blue-400 border-r-2 border-blue-500 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Setup</span>
+</a>
+<div class="mt-6 px-3 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest">Support</div>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:bg-slate-800/50 hover:text-slate-100 transition-colors duration-100" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-['Inter'] text-xs font-medium uppercase tracking-wider">Support</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-800">
+<div class="flex items-center gap-3 bg-slate-950 p-2 rounded border border-slate-800">
+<div class="w-8 h-8 rounded bg-slate-800 overflow-hidden">
+<img alt="User" class="w-full h-full" data-alt="minimalist user avatar icon with clean lines and flat design style on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw5UVBkJkaey_4VeGOG9DhoFKbi6caAFoES-uL-O1BMvHUsx45jGFDgF9oGcYYED4FywRtXBn0e6AlSuZKfHW_mLXw7MWUUgK9qaCocHfzr2kX9Ch0_chqKwOQ6PtjeHZvGR64q_iUzGgP-Bo3Df075Z-tLLnWeWzMOLPzVgBFMZQKp6bSjuxQDFcbpoOqcuMd8jR-GxUJXMlpH6BGPNANwU2g5SB8tcZawMFlrvB_2tHPUl5eg_oC66yoK7UND08Rpv_GJeUrLgM"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="text-[11px] font-bold text-slate-200 truncate">Senior QA Engineer</div>
+<div class="text-[9px] text-slate-500 truncate">System Admin</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 mt-12 p-8 h-[calc(100vh-48px)] overflow-y-auto custom-scrollbar bg-background">
+<div class="max-w-5xl mx-auto">
+<header class="mb-10">
+<h1 class="font-h1 text-h1 text-on-surface mb-2">Setup &amp; Configuration</h1>
+<p class="font-body-sm text-on-surface-variant max-w-2xl">Configure your environment, connect machine learning providers, and sync with your development workflow tools.</p>
+</header>
+<div class="grid grid-cols-12 gap-8">
+<!-- Navigation Anchor for Sections -->
+<div class="col-span-12 lg:col-span-3">
+<nav class="flex flex-col gap-1 sticky top-0">
+<a class="px-3 py-2 text-body-sm font-medium rounded bg-surface-container-high text-primary border-l-2 border-primary" href="#llm">LLM Connections</a>
+<a class="px-3 py-2 text-body-sm font-medium rounded text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#jira">Jira Integration</a>
+<a class="px-3 py-2 text-body-sm font-medium rounded text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#bitbucket">Bitbucket Workspace</a>
+<a class="px-3 py-2 text-body-sm font-medium rounded text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#environment">Environment Variables</a>
+</nav>
+</div>
+<div class="col-span-12 lg:col-span-9 space-y-12">
+<!-- Section 1: LLM Connections (Updated) -->
+<section class="bg-surface-container rounded-lg border border-outline-variant p-6" id="llm">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<h2 class="font-h2 text-h2 text-on-surface">LLM Connections</h2>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-variant rounded text-[10px] font-bold text-primary border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            ACTIVE AGENT: GPT-4O
+                        </div>
+</div>
+<!-- Provider Selector Tabs -->
+<div class="mb-8 space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Select LLM Provider</label>
+<div class="relative">
+<select class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none cursor-pointer">
+<option value="openai">OpenAI (Active)</option>
+<option value="anthropic">Anthropic</option>
+<option value="groq">Groq</option>
+<option value="deepseek">DeepSeek</option>
+<option value="kimi">Kimi</option>
+<option value="ollama">Local Ollama</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+</div>
+<!-- Config Area -->
+<div class="space-y-8">
+<!-- OpenAI Sub-section -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="font-label-caps text-label-caps text-outline uppercase">OpenAI API Key</label>
+<button class="text-body-xs text-primary font-medium flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Test Connection
+                                </button>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none pr-10" type="password" value="sk-proj-••••••••••••••••••••••••"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Primary Model</label>
+<select class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none">
+<option>gpt-4o (Recommended)</option>
+<option>gpt-4-turbo</option>
+<option>gpt-3.5-turbo</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Organization ID (Optional)</label>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="org-..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Local Ollama Sub-section (Added) -->
+<div class="pt-6 border-t border-outline-variant/30 space-y-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-outline" data-icon="dns">dns</span>
+<h4 class="text-body-sm font-semibold text-on-surface">Local Ollama Configuration</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+<div class="space-y-2">
+<div class="flex justify-between">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Custom Model Endpoint</label>
+<span class="text-[10px] text-emerald-400 flex items-center gap-1 font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ONLINE
+                                        </span>
+</div>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-dim border border-outline-variant text-code font-code rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="http://localhost:11434/v1"/>
+<button class="px-4 py-2 bg-surface-variant border border-outline-variant text-on-surface text-body-sm rounded hover:bg-surface-container-high transition-colors">Update</button>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Model Name</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="e.g., codellama:13b" type="text" value="llama3:latest"/>
+<button class="px-4 py-2 bg-primary/10 text-primary border border-primary/20 text-body-sm rounded hover:bg-primary/20 transition-colors">Refresh Catalog</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Jira Integration -->
+<section class="bg-surface-container rounded-lg border border-outline-variant p-6" id="jira">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="view_kanban">view_kanban</span>
+<h2 class="font-h2 text-h2 text-on-surface">Jira Integration</h2>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Organization URL</label>
+<div class="flex gap-2">
+<div class="flex-1 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[11px] font-mono">https://</span>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded pl-16 pr-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="acme-corp.atlassian.net"/>
+</div>
+<button class="px-4 py-2 bg-primary text-on-primary font-semibold text-body-sm rounded hover:bg-opacity-90 transition-all">Verify</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Project Key</label>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="QA-AUTOMATION"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Issue Type for Bugs</label>
+<select class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none">
+<option>Bug</option>
+<option>Issue</option>
+<option>Automated Failure</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">API Token</label>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="password" value="ATATT3xFfGF0••••••••••••••••••••"/>
+<div class="flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container" data-icon="info">info</span>
+<span class="text-[10px] text-on-surface-variant">Requires "Write" permissions to create issues from failed test runs.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Bitbucket Integration -->
+<section class="bg-surface-container rounded-lg border border-outline-variant p-6" id="bitbucket">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="account_tree">account_tree</span>
+<h2 class="font-h2 text-h2 text-on-surface">Bitbucket Integration</h2>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-variant rounded-full">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold text-on-surface">SYNC ACTIVE</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-lg p-4">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded bg-[#0052cc] flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="code">code</span>
+</div>
+<div>
+<h3 class="text-body-sm font-bold text-on-surface">Bitbucket Cloud Workspace</h3>
+<p class="text-body-xs text-outline">Linked to: <span class="text-primary">acme-engineering-hq</span></p>
+</div>
+<button class="ml-auto text-body-xs text-primary underline">Switch Workspace</button>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Active Repository</label>
+<div class="flex gap-2">
+<div class="flex-1 bg-surface-dim border border-outline-variant rounded flex items-center px-3 py-2 gap-2">
+<span class="material-symbols-outlined text-outline text-[16px]">folder</span>
+<span class="text-body-sm">test-automation-framework-main</span>
+</div>
+<button class="px-3 py-2 bg-surface-variant border border-outline-variant text-on-surface text-body-sm rounded hover:bg-surface-container-high transition-colors">Browse</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">Default Branch</label>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="develop"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-outline uppercase block">App Password / Auth Token</label>
+<input class="w-full bg-surface-dim border border-outline-variant text-body-sm rounded px-3 py-2 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="password" value="••••••••••••••••••••••••"/>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-2 bg-primary text-on-primary font-bold text-body-sm rounded-lg shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all">Save All Changes</button>
+<button class="px-6 py-2 border border-outline-variant text-on-surface font-semibold text-body-sm rounded-lg hover:bg-surface-variant transition-all">Cancel</button>
+</div>
+</div>
+</section>
+<!-- Footer Info -->
+<div class="p-4 bg-tertiary-container/10 border border-tertiary-container/30 rounded flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="security">security</span>
+<div>
+<p class="text-body-sm text-tertiary font-bold mb-1">Secure Credential Storage</p>
+<p class="text-body-xs text-on-surface-variant leading-relaxed">All API keys and tokens are encrypted at rest using AES-256 and stored in a secure hardware security module (HSM). Credentials are only decrypted at runtime within isolated execution environments.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Visual Element: Background Blueprint Mesh -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] z-[-1]" data-alt="subtle background grid pattern with small blue dots on a dark navy canvas" style="background-image: radial-gradient(#b4c5ff 1px, transparent 1px); background-size: 24px 24px;"></div>
+</body></html>

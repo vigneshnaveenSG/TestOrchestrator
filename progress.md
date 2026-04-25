@@ -1,0 +1,33 @@
+# Progress
+
+## 2026-04-25
+- Initialized BLAST planning and constitution files.
+- Parsed attached design files for all core screens.
+- Confirmed style baseline and required modules.
+- Scaffolded Next.js TypeScript app in `orchestrator-app` for Node.js/Vercel deployment.
+- Implemented backend APIs for:
+	- dashboard analytics
+	- test plan generation/listing
+	- test case generation/listing
+	- bug creation/listing
+	- Playwright script generation
+	- integration connection tests (LLM, Jira, Bitbucket)
+- Implemented frontend modules for:
+	- Dashboard with charts and date/sprint filters
+	- Test Plan Generator
+	- Test Case Designer
+	- Bug Creator
+	- Playwright Script Generator
+	- Settings/Connectors with test buttons
+- Verified quality checks:
+	- `npm run lint` passed
+	- `npm run build` passed
+- Updated test case generation logic to enforce senior-QA rules for Jira stories:
+	- atomic numbered and executable steps
+	- deterministic expected outcomes
+	- explicit preconditions
+	- business-risk priority labels (`High`/`Medium`/`Low`)
+	- scenario coverage for UI/API/data layers, auth/session, authorization, persistence, concurrent users, network failure, and input encoding
+- Re-validated after the rule update:
+	- `npm run lint` passed
+	- `npm run build` passed
